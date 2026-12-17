@@ -17,12 +17,12 @@ content:
     filename: "{primary}.md"
     exclude: [.gitkeep]
     view:
-      fields: [title, year, published]
+      fields: [title, order, published]
       primary: title
-      sort: [year, title]
+      sort: [order, title]
       default:
-        sort: year
-        order: desc
+        sort: order
+        order: asc
     fields:
       - name: title
         label: Judul buku
@@ -31,15 +31,17 @@ content:
       - name: author
         label: Penulis
         type: string
-      - name: year
-        label: Tahun
+      - name: order
+        label: Urutan tampil (1 = paling atas)
         type: number
-        required: true
+      - name: year
+        label: Tahun (opsional)
+        type: number
       - name: genre
         label: Genre
         type: select
         options:
-          values: [Academic, Islamic, Education, Children, Workbook, Fiction, Non-fiction, Science, Technology, Other]
+          values: [Academic, Islamic, Education, Children, Report, Workbook, Fiction, Non-fiction, Science, Technology, Other]
       - name: role
         label: Peran saya
         type: select

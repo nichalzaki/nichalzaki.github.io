@@ -23,7 +23,7 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav__in">
-      <a class="nav__name" href="{{ '/' | relative_url }}">{{ s.name }}</a>
+      <a class="nav__name" href="{{ '/' | relative_url }}" aria-label="{{ s.name }} — home">{% include logo.svg %}</a>
       <nav class="nav__links" aria-label="Main">
         <a href="{{ '/#services' | relative_url }}">Services</a>
         {%- if works_count > 0 %}<a href="{{ '/#work' | relative_url }}">Work</a>{% endif %}

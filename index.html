@@ -4,7 +4,7 @@ title: Home
 ---
 {%- assign s = site.data.settings -%}
 {%- assign h = site.data.home -%}
-{%- assign works = site.works | sort: 'year', 'last' | reverse -%}
+{%- assign works = site.works | sort: 'order', 'last' -%}
 {%- assign n = 0 -%}
 
 <section class="hero wrap" id="top">
@@ -50,6 +50,25 @@ title: Home
 </section>
 {%- endif %}
 
+{%- if works.size > 0 %}{% assign n = n | plus: 1 %}
+<section class="sec wrap" id="work">
+  <header class="sec__head"><p class="sec__no">{% if n < 10 %}0{% endif %}{{ n }}</p><h2>Work</h2><p>Selected projects</p></header>
+  <div class="sec__body">
+    <div class="rows">
+      {%- for w in works limit: 8 %}
+      <a class="row row--link rv" href="{{ w.url | relative_url }}"{% if w.cover and w.cover != "" %} data-img="{{ w.cover | relative_url }}"{% endif %}>
+        <span class="row__no">{% if w.year %}{{ w.year }}{% else %}{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% endif %}</span>
+        <span class="row__title">{{ w.title }}</span>
+        <span class="row__desc">{{ w.author | default: w.client | default: w.genre }}</span>
+        <span class="row__end">{{ w.role | join: ' · ' }} <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="note"><a class="ul" href="{{ '/work/' | relative_url }}">{% if works.size > 8 %}All work ({{ works.size }}){% else %}View as gallery{% endif %} →</a></p>
+  </div>
+</section>
+{%- endif %}
+
 {%- if h.packages.size > 0 %}{% assign n = n | plus: 1 %}
 <section class="sec wrap" id="pricing">
   <header class="sec__head"><p class="sec__no">{% if n < 10 %}0{% endif %}{{ n }}</p><h2>Pricing</h2><p>Interior packages</p></header>
@@ -66,25 +85,6 @@ title: Home
       {%- endfor %}
     </div>
     {%- if h.packages_note != blank %}<p class="note">{{ h.packages_note }}</p>{% endif %}
-  </div>
-</section>
-{%- endif %}
-
-{%- if works.size > 0 %}{% assign n = n | plus: 1 %}
-<section class="sec wrap" id="work">
-  <header class="sec__head"><p class="sec__no">{% if n < 10 %}0{% endif %}{{ n }}</p><h2>Work</h2><p>Selected titles</p></header>
-  <div class="sec__body">
-    <div class="rows">
-      {%- for w in works limit: 8 %}
-      <a class="row row--link rv" href="{{ w.url | relative_url }}">
-        <span class="row__no">{{ w.year }}</span>
-        <span class="row__title">{{ w.title }}</span>
-        <span class="row__desc">{{ w.author }}</span>
-        <span class="row__end">{{ w.role | join: ' · ' }} <span class="arr" aria-hidden="true">→</span></span>
-      </a>
-      {%- endfor %}
-    </div>
-    {%- if works.size > 8 %}<p class="note"><a class="ul" href="{{ '/work/' | relative_url }}">All work ({{ works.size }}) →</a></p>{% endif %}
   </div>
 </section>
 {%- endif %}

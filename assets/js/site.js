@@ -74,6 +74,27 @@
     secs.forEach(function (p) { so.observe(p[0]); });
   }
 
+  /* Pratinjau gambar karya mengikuti kursor (hanya desktop) */
+  var rowsImg = document.querySelectorAll('.row--link[data-img]');
+  if (rowsImg.length && window.matchMedia('(pointer: fine)').matches && !reduce) {
+    var peek = document.createElement('div');
+    peek.className = 'peek';
+    peek.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(peek);
+    var px = 0, py = 0, tx = 0, ty = 0, raf = null;
+    function loop() {
+      px += (tx - px) * 0.18; py += (ty - py) * 0.18;
+      peek.style.transform = 'translate3d(' + (px + 24) + 'px,' + (py - 120) + 'px,0) scale(' + (peek.classList.contains('on') ? 1 : .92) + ')';
+      raf = Math.abs(tx - px) + Math.abs(ty - py) > 0.5 ? requestAnimationFrame(loop) : null;
+    }
+    rowsImg.forEach(function (r) {
+      new Image().src = r.dataset.img;
+      r.addEventListener('mouseenter', function (e) { peek.style.backgroundImage = 'url("' + r.dataset.img + '")'; peek.classList.add('on'); px = tx = e.clientX; py = ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      r.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      r.addEventListener('mouseleave', function () { peek.classList.remove('on'); });
+    });
+  }
+
   /* Kembali ke atas */
   var top = document.getElementById('toTop');
   if (top) top.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });

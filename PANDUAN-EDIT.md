@@ -12,11 +12,11 @@ Setelah langkah ini, Anda cukup membuka app.pagescms.org untuk mengedit lagi.
 
 ## Menambah karya
 
-Buka **Karya**, lalu klik **Add an entry**. Yang wajib diisi hanya judul dan tahun. Kolom lain (penulis, genre, peran, ukuran buku, jumlah halaman, dan cerita proyek) boleh dikosongkan, dan baris yang kosong tidak akan muncul di halaman karya.
+Buka **Karya**, lalu klik **Add an entry**. Yang wajib diisi hanya judul. Kolom **Urutan tampil** menentukan posisi karya di daftar (1 paling atas). Kolom lain (tahun, penulis, genre, peran, ukuran buku, jumlah halaman, dan cerita proyek) boleh dikosongkan, dan baris yang kosong tidak akan muncul di halaman karya.
 
 Gambar cover juga tidak wajib. Kalau kolomnya kosong, situs otomatis membuat cover tipografis dari judul dan nama penulis. Begitu Anda punya mockup cover yang bagus, unggah lewat kolom **Gambar cover**, dan tampilannya langsung berganti tanpa perlu mengubah apa pun. Halaman isi atau spread bisa dimasukkan ke **Galeri**, maksimal 12 gambar.
 
-Matikan **Tampilkan di situs** kalau sebuah karya masih ingin disimpan sebagai draf. Selama belum ada satu pun karya yang tampil, bagian Work beserta menunya otomatis disembunyikan dari beranda. Beranda menampilkan delapan karya terbaru menurut tahun. Kalau jumlahnya lebih dari delapan, muncul tautan ke halaman `/work/` yang memuat semua karya.
+Matikan **Tampilkan di situs** kalau sebuah karya masih ingin disimpan sebagai draf. Selama belum ada satu pun karya yang tampil, bagian Work beserta menunya otomatis disembunyikan dari beranda. Beranda menampilkan delapan karya teratas menurut urutan tampil. Di desktop, gambar cover muncul mengikuti kursor saat judul karya disorot. Kalau jumlahnya lebih dari delapan, muncul tautan ke halaman `/work/` yang memuat semua karya.
 
 ## Mengubah isi beranda
 
